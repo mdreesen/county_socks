@@ -1,21 +1,28 @@
 {
-  "name": "nuxt-app",
+  "name": "county-socks",
   "type": "module",
   "private": true,
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "preview": "SITE_LIVE=true npm run build &&nuxt preview",
+    "postinstall": "nuxt prepare",
+    "check": "node scripts/check.mjs && node scripts/nav.mjs",
+    "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.2",
+    "@fontsource-variable/public-sans": "^6.0.2",
+    "@nuxt/icon": "^2.6.5",
+    "@nuxt/image": "^2.2.1",
     "nitro": "^3.0.26122300",
     "nuxt": "^5.0.0-alpha.1",
     "vue": "^3.5.48",
     "vue-router": "^5.7.6"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "jiti": "^2.7.0"
   }
 }
