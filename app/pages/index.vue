@@ -22,7 +22,13 @@ const others = [
     <HeroPicture />
   </section>
   <section class="quick" aria-label="Common tasks">
-    <ul><li v-for="(s, i) in top" :key="s.path"><NuxtLink :to="s.path"><QuickIcon :name="icons[i]!" /><strong>{{ s.title }}</strong><span>{{ s.hint }}</span></NuxtLink></li></ul>
+    <ul>
+      <li v-for="(s, i) in top" :key="s.path">
+        <NuxtLink :to="s.path">
+          <QuickIcon :name="icons[i]!" /><strong>{{ s.title }}</strong><span>{{ s.hint }}</span>
+        </NuxtLink>
+        </li>
+      </ul>
   </section>
   <OpenNow />
   <NextMeeting />
