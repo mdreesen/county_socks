@@ -10,7 +10,7 @@ Needs Node 22.22 or later in the 22 line, 24.15 or later in the 24 line, or 26 a
     npm run dev
 
 `npm run generate` writes a static site to `.output/public`, which any web host can serve.
-After that, `npm test` checks dates, hours and search. `npm run check` checks every page for accessibility and sideways scroll. It needs Playwright with Chromium.
+After that, `npm test` checks dates, hours and search. `npm run check` checks every page for accessibility and sideways scroll, and uses the navbar on phone, tablet and desktop sizes. It needs Playwright with Chromium.
 
 ## Edit it
 
