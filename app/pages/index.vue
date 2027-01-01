@@ -22,7 +22,9 @@ const others = [
       <baseLabel label="Pay a bill, get a permit or find the right office." />
       <SearchBox label="What do you need?" />
     </div>
-    <baseImage source="/assets/court_house.webp" alt="Flathead County Courthouse" />
+    <!-- sizes: full width on phones, about half on desktop. Loaded first because it's the biggest thing on screen. -->
+    <baseImage source="/assets/court_house.webp" alt="Flathead County Courthouse" sizes="100vw sm:100vw md:100vw lg:54vw xl:54vw" quality="65"
+      fetchpriority="high" :preload="{ fetchPriority: 'high' }" />
   </section>
   <section class="quick" aria-label="Common tasks">
     <ul>

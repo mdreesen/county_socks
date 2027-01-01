@@ -20,8 +20,13 @@ export default defineNuxtConfig({
         { name: 'robots', content: live ? 'index, follow' : 'noindex, nofollow' },
         { name: 'theme-color', content: '#0b4656' },
       ],
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/icon.svg' }],
+      link: [{ rel: 'icon', href: '/favicon.ico', sizes: '32x32' }],
     },
   },
-  nitro: { prerender: { crawlLinks: true, routes: ['/', '/search'], failOnError: true } },
+  // Let browsers keep images for 30 days. To replace one sooner, give the new file a new name.
+  routeRules: {
+    '/_ipx/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
+    '/assets/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
+  },
+  nitro: { compressPublicAssets: true, prerender: { crawlLinks: true, routes: ['/', '/search'], failOnError: true } },
 })
