@@ -25,6 +25,6 @@ After that, `npm test` checks dates, hours and search. `npm run check` checks ev
 - All content. It was gathered from public county pages in January 2027, and the county has not reviewed it. Hours for some offices came from search results, not the live page.
 - News and events are a snapshot. A launch needs staff updates or a feed from the county calendar.
 - The mark in the header is a placeholder, not the county seal.
-- The hero shows a drawing. To use a photo the county has rights to, set `heroPhoto` in `app/app.config.ts`.
+- The courthouse photo is `public/assets/court_house.webp`. Confirm you have the right to use it.
 - Payments, permits and maps link to existing county pages. Nothing is integrated yet.
 - Accessibility. Automated checks pass, but they do not prove WCAG 2.1 AA conformance. Plan keyboard and screen reader testing with people.
