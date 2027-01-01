@@ -6,7 +6,7 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "nuxt preview",
+    "preview": "SITE_LIVE=true npm run build &&nuxt preview",
     "postinstall": "nuxt prepare",
     "check": "node scripts/check.mjs && node scripts/nav.mjs",
     "test": "node --test scripts/*.test.mjs"
