@@ -3,7 +3,7 @@ const { data } = await useAsyncData('services', () => queryCollection('services'
 const order = ['Property and taxes', 'Vehicles', 'Trash and recycling', 'Land and building', 'Records and licenses', 'Voting', 'Health and family', 'Animals']
 const groups = computed(() => [...new Set([...order, ...(data.value ?? []).map((s) => s.topic)])]
   .map((topic) => ({ topic, items: (data.value ?? []).filter((s) => s.topic === topic) })).filter((g) => g.items.length))
-useSeoMeta({ title: 'Services' })
+useSeoMeta({ title: 'Services', description: 'Pay property tax, renew vehicle tabs, get a burn permit and find other Flathead County services by topic.' })
 </script>
 <template>
   <div class="band head"><h1>Services</h1><p>Pick a topic, or search for what you need.</p><SearchBox label="Search services" /></div>

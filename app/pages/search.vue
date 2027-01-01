@@ -9,7 +9,7 @@ onMounted(async () => {
   watch(() => route.query.q, (v) => { q.value = String(v ?? '') }, { immediate: true })
   try { index.value = await $fetch<Entry[]>('/api/search-index.json') } catch { failed.value = true }
 })
-useSeoMeta({ title: 'Search' })
+useSeoMeta({ title: 'Search', description: 'Search Flathead County services and departments using everyday words.' })
 </script>
 <template>
   <div class="band head"><h1>Search</h1><SearchBox label="Search services and departments" :initial="q" /></div>

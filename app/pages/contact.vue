@@ -1,4 +1,4 @@
-<script setup lang="ts">useSeoMeta({ title: 'Contact' })</script>
+<script setup lang="ts">useSeoMeta({ title: 'Contact', description: 'Common phone numbers for Flathead County offices, and help finding the right one to call.' })</script>
 <template>
   <div class="band head"><h1>Contact</h1><p>In an emergency, call <a href="tel:911">911</a>.</p></div>
   <div class="band detail">

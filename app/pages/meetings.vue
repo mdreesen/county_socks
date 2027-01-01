@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Meetings' })
+useSeoMeta({ title: 'Meetings', description: 'Find Flathead County commissioner agendas, minutes, public notices and board meetings, and where to attend.' })
 const b = 'https://flatheadcounty.gov/department-directory/'
 const links = [
   ['Commissioners’ Office', 'Agendas and the current schedule', b + 'commissioners-office'],

@@ -2,7 +2,7 @@
 const { data } = await useAsyncData('departments', () => queryCollection('departments').order('name', 'ASC').all())
 const f = ref('')
 const shown = computed(() => (data.value ?? []).filter((d) => `${d.name} ${d.does}`.toLowerCase().includes(f.value.trim().toLowerCase())))
-useSeoMeta({ title: 'Departments' })
+useSeoMeta({ title: 'Departments', description: 'Phone numbers, addresses and hours for Flathead County departments, with a plain description of what each one does.' })
 </script>
 <template>
   <div class="band head"><h1>Departments</h1><p>Every listing says what the office does, so you can call the right one the first time.</p>
