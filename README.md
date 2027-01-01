@@ -16,8 +16,9 @@ After that, `npm test` checks dates, hours and search. `npm run check` checks ev
 
 Pages are set to `noindex` by default, so Lighthouse's SEO score is capped. To measure the launch version, build it with indexing on and audit it on your own computer:
 
-    SITE_LIVE=true npm run generate
-    npx serve .output/public
+    npm run preview:live
+
+Then audit http://localhost:4000. Don't audit `npm run dev`: its developer tools lower the scores.
 
 Use `SITE_LIVE=true` on a public host only after the county approves the site.
 
