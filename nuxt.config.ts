@@ -1,6 +1,6 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
-  modules: ['@nuxt/content'],
+  modules: ['@nuxt/content', '@nuxt/image', '@nuxt/icon/module'],
   css: [
     '@fontsource-variable/archivo/index.css',
     '@fontsource-variable/public-sans/index.css',
