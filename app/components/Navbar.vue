@@ -1,8 +1,8 @@
 <script setup lang="ts">
 defineProps<{ quick: readonly (readonly [string, string])[] }>()
 
-const { data: services } = await useAsyncData('nav-services', () => queryCollection('services').order('title', 'ASC').select('title', 'path', 'topic').all())
-const { data: departments } = await useAsyncData('nav-departments', () => queryCollection('departments').order('name', 'ASC').select('name', 'slug', 'group').all())
+import { services } from '~/data/services'
+import { departments } from '~/data/departments'
 
 // Topics are paired up so the 14 services fill four even columns.
 const serviceColumns = [
@@ -15,13 +15,13 @@ const menus = computed(() => [
   {
     id: 'services', label: 'Services', to: '/services', all: 'All services',
     groups: serviceColumns.map(([title, topics]) => ({
-      title, links: (services.value ?? []).filter((s) => (topics as readonly string[]).includes(s.topic)).map((s) => ({ to: s.path, label: s.title })),
+      title, links: services.filter((s) => (topics as readonly string[]).includes(s.topic)).map((s) => ({ to: s.path, label: s.title })),
     })),
   },
   {
     id: 'departments', label: 'Departments', to: '/departments', all: 'All departments',
     groups: ['Safety and justice', 'Health and family', 'Land and roads', 'Records and money'].map((title) => ({
-      title, links: (departments.value ?? []).filter((d) => d.group === title).map((d) => ({ to: `/departments#${d.slug}`, label: d.name })),
+      title, links: departments.filter((d) => d.group === title).map((d) => ({ to: `/departments#${d.slug}`, label: d.name })),
     })),
   },
 ])

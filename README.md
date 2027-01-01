@@ -1,6 +1,6 @@
 # Flathead County website concept
 
-An independent redesign proposal built with Nuxt 5 (alpha) and Nuxt Content. It is not an official county website. The footer says so, and every page is set to `noindex` until launch.
+An independent redesign proposal built with Nuxt 5 (alpha). It is not an official county website. The footer says so, and every page is set to `noindex` until launch.
 
 ## Run it
 
@@ -24,11 +24,12 @@ Use `SITE_LIVE=true` on a public host only after the county approves the site.
 
 ## Edit it
 
-- Services: one Markdown file each in `content/services`
-- Departments: one file each in `content/departments`
-- News and events: `content/news` and `content/events`. Past events hide themselves.
-- Alerts: set `active: true` in a file in `content/alerts`
-- Opening hours and holidays: `app/utils/county.ts`
+All content is in plain files in `app/data`. There is no database or CMS.
+
+- `services.ts`: the service pages
+- `departments.ts`: the office directory
+- `news.ts`, `events.ts` and `alerts.ts`
+- Opening hours and holidays are in `app/utils/county.ts`
 
 ## Confirm with the county before launch
 

@@ -2,13 +2,12 @@ const live = process.env.SITE_LIVE === 'true'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
-  modules: ['@nuxt/content', '@nuxt/image', '@nuxt/icon/module'],
+  modules: ['@nuxt/image', '@nuxt/icon/module'],
   css: [
     '@fontsource-variable/archivo/index.css',
     '@fontsource-variable/public-sans/index.css',
     '~/assets/main.css',
   ],
-  content: { experimental: { sqliteConnector: 'native' } },
   devtools: { enabled: true },
   app: {
     head: {
@@ -24,5 +23,5 @@ export default defineNuxtConfig({
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/icon.svg' }],
     },
   },
-  nitro: { prerender: { crawlLinks: true, routes: ['/', '/search', '/api/search-index.json'], failOnError: true } },
+  nitro: { prerender: { crawlLinks: true, routes: ['/', '/search'], failOnError: true } },
 })

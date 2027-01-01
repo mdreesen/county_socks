@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import { services } from '~/data/services'
+import { departments } from '~/data/departments'
+
 const path = `/services/${useRoute().params.slug}`
-const { data: s } = await useAsyncData(path, () => queryCollection('services').path(path).first())
-if (!s.value) throw createError({ statusCode: 404, statusMessage: 'Service not found', fatal: true })
-const { data: d } = await useAsyncData(`${path}-dept`, () => queryCollection('departments').where('slug', '=', s.value!.department).first())
-useSeoMeta({ title: s.value.title, description: s.value.summary })
+const s = services.find((x) => x.path === path)
+if (!s) throw createError({ statusCode: 404, statusMessage: 'Service not found', fatal: true })
+const d = departments.find((x) => x.slug === s.department)
+useSeoMeta({ title: s.title, description: s.summary })
 </script>
 <template>
   <article v-if="s">
@@ -13,7 +16,7 @@ useSeoMeta({ title: s.value.title, description: s.value.summary })
       <a class="btn red" :href="s.action.url">{{ s.action.label }}</a>
     </div>
     <div class="band detail">
-      <div class="prose"><ContentRenderer :value="s" /></div>
+      <div class="prose" v-html="s.body" />
       <aside aria-label="At a glance">
         <h2>At a glance</h2>
         <dl><div v-for="f in s.facts" :key="f.label"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div></dl>

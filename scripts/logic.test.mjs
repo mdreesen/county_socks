@@ -1,8 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
 import { countyNow, holidayName, nextTaxDue, places, status } from '../app/utils/county.ts'
 import { search } from '../app/utils/search.ts'
+import { searchEntries } from '../app/data/search.ts'
+import { services } from '../app/data/services.ts'
+import { departments } from '../app/data/departments.ts'
 const at = (s) => countyNow(new Date(s))
 const [treasurer, , landfill] = places
 
@@ -30,10 +32,13 @@ test('tax date moves off Memorial Day', () => {
   assert.equal(nextTaxDue(at('2027-06-01T18:00:00Z')).days, 0)
   assert.equal(nextTaxDue(at('2027-06-02T18:00:00Z')).date, 'Tuesday, November 30, 2027')
 })
-test('everyday words find the right page', { skip: false }, () => {
-  const index = JSON.parse(readFileSync('.output/public/api/search-index.json', 'utf8'))
+test('everyday words find the right page', () => {
+  const index = searchEntries
   for (const [q, to] of [['couch', 'trash-and-recycling'], ['wedding', 'marriage-license'], ['how do I pay my taxes', 'pay-property-tax'], ['tabs', 'renew-vehicle-registration'], ['green boxes', 'trash-and-recycling'], ['lost dog', 'lost-or-found-pet'], ['burning', 'burn-permit'], ['voting', 'register-to-vote'], ['bought a car', 'title-a-vehicle']])
     assert.equal(search(index, q)[0]?.to, `/services/${to}`, q)
   assert.equal(search(index, 'passports')[0].title, 'Clerk of Court')
   assert.deepEqual(search(index, 'zzzz'), [])
+})
+test('every service points to a real department', () => {
+  for (const s of services) assert.ok(departments.some((d) => d.slug === s.department), s.title)
 })

@@ -1,7 +1,7 @@
 // Usage: npm run generate && npm run check
 // Serves the built site, then checks every page for WCAG A/AA problems and sideways scroll.
 import { createServer } from 'node:http'
-import { readFile, readdir, mkdir } from 'node:fs/promises'
+import { readFile, mkdir } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { join, extname } from 'node:path'
 import axe from '@axe-core/playwright'
@@ -16,7 +16,7 @@ const server = createServer(async (q, r) => {
   r.writeHead(404, { 'content-type': 'text/html' }); r.end(await readFile(join(root, '404.html')))
 }).listen(0)
 const base = `http://localhost:${server.address().port}`
-const services = (await readdir('content/services')).map((f) => `/services/${f.replace('.md', '')}`)
+const services = (await import('../app/data/services.ts')).services.map((s) => s.path)
 const pages = ['/', '/services', '/departments', '/meetings', '/contact', '/search?q=couch', '/nope', ...services]
 const browser = await chromium.launch()
 let bad = 0

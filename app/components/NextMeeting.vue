@@ -1,9 +1,10 @@
 <script setup lang="ts">
-const { data } = await useAsyncData('events', () => queryCollection('events').order('start', 'ASC').all())
+import { events } from '~/data/events'
+
 const now = ref('')
 onMounted(() => { now.value = stamp(countyNow()) })
 // Past events drop off by themselves, even if nobody rebuilds the site.
-const next = computed(() => (data.value ?? []).filter((e) => e.start >= now.value).slice(0, 2))
+const next = computed(() => events.filter((e) => e.start >= now.value).slice(0, 2))
 </script>
 <template>
   <section class="band next" aria-labelledby="next">

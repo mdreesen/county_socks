@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { date } from '~/utils/date';
-const { data: top } = await useAsyncData('top', () => queryCollection('services').where('top', 'IS NOT NULL').order('top', 'ASC').limit(6).select('title', 'path', 'hint').all())
-const { data: news } = await useAsyncData('news', () => queryCollection('news').order('date', 'DESC').all())
-const { data: deps } = await useAsyncData('deps', () => queryCollection('departments').order('name', 'ASC').select('name', 'slug', 'group').all())
+import { services } from '~/data/services'
+import { news } from '~/data/news'
+import { departments } from '~/data/departments'
+
+const top = services.filter((s) => s.top).sort((a, b) => a.top! - b.top!).slice(0, 6)
 const icons = ['tax', 'car', 'trash', 'fire', 'ring', 'vote']
 const groups = ['Safety and justice', 'Health and family', 'Land and roads', 'Records and money']
 // const short = (d: string) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' }).format(new Date(d))
@@ -60,7 +62,7 @@ const others = [
       <section v-for="g in groups" :key="g">
         <h3>{{ g }}</h3>
         <ul>
-          <li v-for="d in (deps ?? []).filter((x) => x.group === g)" :key="d.slug">
+          <li v-for="d in departments.filter((x) => x.group === g)" :key="d.slug">
             <NuxtLink :to="`/departments#${d.slug}`">{{ d.name }}</NuxtLink>
           </li>
         </ul>

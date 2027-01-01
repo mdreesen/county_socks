@@ -1,8 +1,9 @@
 <script setup lang="ts">
-const { data } = await useAsyncData('services', () => queryCollection('services').order('title', 'ASC').select('title', 'path', 'summary', 'topic').all())
+import { services } from '~/data/services'
+
 const order = ['Property and taxes', 'Vehicles', 'Trash and recycling', 'Land and building', 'Records and licenses', 'Voting', 'Health and family', 'Animals']
-const groups = computed(() => [...new Set([...order, ...(data.value ?? []).map((s) => s.topic)])]
-  .map((topic) => ({ topic, items: (data.value ?? []).filter((s) => s.topic === topic) })).filter((g) => g.items.length))
+const groups = computed(() => [...new Set([...order, ...services.map((s) => s.topic)])]
+  .map((topic) => ({ topic, items: services.filter((s) => s.topic === topic) })).filter((g) => g.items.length))
 useSeoMeta({ title: 'Services', description: 'Pay property tax, renew vehicle tabs, get a burn permit and find other Flathead County services by topic.' })
 </script>
 <template>

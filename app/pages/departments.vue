@@ -1,7 +1,8 @@
 <script setup lang="ts">
-const { data } = await useAsyncData('departments', () => queryCollection('departments').order('name', 'ASC').all())
+import { departments } from '~/data/departments'
+
 const f = ref('')
-const shown = computed(() => (data.value ?? []).filter((d) => `${d.name} ${d.does}`.toLowerCase().includes(f.value.trim().toLowerCase())))
+const shown = computed(() => departments.filter((d) => `${d.name} ${d.does}`.toLowerCase().includes(f.value.trim().toLowerCase())))
 useSeoMeta({ title: 'Departments', description: 'Phone numbers, addresses and hours for Flathead County departments, with a plain description of what each one does.' })
 </script>
 <template>
