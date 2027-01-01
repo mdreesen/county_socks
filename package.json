@@ -9,8 +9,7 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "check": "node scripts/check.mjs && node scripts/nav.mjs",
-    "test": "node --test scripts/*.test.mjs",
-    "preview:live": "SITE_LIVE=true nuxt generate && serve .output/public -l 4000"
+    "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.2",
@@ -24,7 +23,6 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "jiti": "^2.7.0",
-    "serve": "^14.2.8"
+    "jiti": "^2.7.0"
   }
 }
