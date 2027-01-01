@@ -1,0 +1,5 @@
+# Set active to true to show this across the top of every page.
+active: false
+title: Example alert
+body: Say what happened, who it affects and what to do.
+link: /services

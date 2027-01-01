@@ -1,75 +1,30 @@
-# Nuxt Minimal Starter
+# Flathead County website concept
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+An independent redesign proposal built with Nuxt 5 (alpha) and Nuxt Content. It is not an official county website. Every page says so and is set to `noindex`.
 
-## Setup
+## Run it
 
-Make sure to install dependencies:
+Needs Node 22.22 or later in the 22 line, 24.15 or later in the 24 line, or 26 and up.
 
-```bash
-# npm
-npm install
+    npm install
+    npm run dev
 
-# pnpm
-pnpm install
+`npm run generate` writes a static site to `.output/public`, which any web host can serve.
+After that, `npm test` checks dates, hours and search. `npm run check` checks every page for accessibility and sideways scroll. It needs Playwright with Chromium.
 
-# yarn
-yarn install
+## Edit it
 
-# bun
-bun install
-```
+- Services: one Markdown file each in `content/services`
+- Departments: one file each in `content/departments`
+- News and events: `content/news` and `content/events`. Past events hide themselves.
+- Alerts: set `active: true` in a file in `content/alerts`
+- Opening hours and holidays: `app/utils/county.ts`
 
-## Development Server
+## Confirm with the county before launch
 
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- All content. It was gathered from public county pages in January 2027, and the county has not reviewed it. Hours for some offices came from search results, not the live page.
+- News and events are a snapshot. A launch needs staff updates or a feed from the county calendar.
+- The mark in the header is a placeholder, not the county seal.
+- The hero shows a drawing. To use a photo the county has rights to, set `heroPhoto` in `app/app.config.ts`.
+- Payments, permits and maps link to existing county pages. Nothing is integrated yet.
+- Accessibility. Automated checks pass, but they do not prove WCAG 2.1 AA conformance. Plan keyboard and screen reader testing with people.
